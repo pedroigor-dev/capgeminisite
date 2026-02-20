@@ -1,0 +1,57 @@
+'use client';
+
+import React from 'react';
+import { cn } from '@/lib/utils';
+
+interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  label?: string;
+  error?: string;
+  helperText?: string;
+  containerClassName?: string;
+}
+
+export const Input = React.forwardRef<HTMLInputElement, InputProps>(
+  ({ label, error, helperText, required, className, containerClassName, ...props }, ref) => {
+    const inputId = React.useId();
+
+    return (
+      <div className={cn('mb-5', containerClassName)}>
+        {label && (
+          <label 
+            htmlFor={inputId}
+            className="block text-sm font-medium text-gray-700 mb-2"
+          >
+            {label} {required && <span className="text-red-500">*</span>}
+          </label>
+        )}
+        <input
+          id={inputId}
+          ref={ref}
+          className={cn(
+            'w-full px-4 py-3 border rounded-lg transition-all outline-none',
+            'focus:ring-2 focus:ring-[#0070AD] focus:border-[#0070AD]',
+            error 
+              ? 'border-red-500 focus:ring-red-500' 
+              : 'border-gray-300',
+            className
+          )}
+          aria-invalid={error ? 'true' : 'false'}
+          aria-describedby={error ? `${inputId}-error` : helperText ? `${inputId}-helper` : undefined}
+          {...props}
+        />
+        {error && (
+          <p id={`${inputId}-error`} className="mt-1 text-sm text-red-600">
+            {error}
+          </p>
+        )}
+        {helperText && !error && (
+          <p id={`${inputId}-helper`} className="mt-1 text-sm text-gray-500">
+            {helperText}
+          </p>
+        )}
+      </div>
+    );
+  }
+);
+
+Input.displayName = 'Input';

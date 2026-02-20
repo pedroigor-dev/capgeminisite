@@ -1,0 +1,8 @@
+.loading-fade-bg {
+  background-color: #fff;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+.loading-fade-bg.show {
+  opacity: 0.9;
+}

@@ -1,0 +1,6 @@
+.fade-out {
+  opacity: 0 !important;
+  filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 1.2s, filter 1.2s;
+}
