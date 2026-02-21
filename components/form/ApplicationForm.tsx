@@ -168,7 +168,7 @@ const ApplicationForm: React.FC = () => {
           className="fixed inset-0 z-[99999] flex flex-col items-center loading-fade-bg"
           id="loadingFadeBg"
         >
-          <div className="loading-spinner-container mb-14" style={{marginBottom: '40px', marginTop: '-20px'}}>
+          <div className="loading-spinner-container mb-10" style={{marginBottom: '40px', marginTop: '40px'}}>
             <span></span>
             <span></span>
             <span></span>

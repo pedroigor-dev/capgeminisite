@@ -18,6 +18,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR">
+      <head>
+        <link rel="icon" href="/Capgemini-Symbol.svg" type="image/svg+xml" sizes="16x16" />
+        <link rel="shortcut icon" href="/Capgemini-Symbol.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/Capgemini-Symbol.svg" />
+      </head>
       <body className={inter.className}>{children}</body>
     </html>
   );
